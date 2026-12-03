@@ -83,7 +83,7 @@ def run_script():
         pgk_to_mmk_sgd = bsp["SGD"] * MANUAL_SGD_MMK if bsp["SGD"] else 0
 
         # 🎯 စာသားဘေးမှာ မြှားလေးတွေ ကပ်ထည့်ပါမယ်
-        msg = "🏦 *Kina Exchange Rates*\n"
+        msg = "🏦 *Kina Exchange Rates based on MMP*\n"
         msg += "----------------------------------------\n"
         msg += f"🇺🇸 *USD/MMK Market:* `{MANUAL_USD_MMK:,.0f}` {usd_trend}\n"
         msg += f"🇨🇳 *CNY/MMK Market:* `{MANUAL_CNY_MMK:,.0f}` {cny_trend}\n"
@@ -94,7 +94,11 @@ def run_script():
         msg += f"• Via CNY: *{pgk_to_mmk_cny:,.2f}* MMK\n"
         msg += f"• Via SGD: *{pgk_to_mmk_sgd:,.2f}* MMK\n"
         msg += "----------------------------------------\n"
-        msg += f"ℹ️ _BSP Verified: U:{bsp['USD']:.4f} | C:{bsp['CNY']:.4f} | S:{bsp['SGD']:.4f}_\n"
+        msg += "ℹ️ *BSP Verified TT Exchange Rate*\n"
+        msg += f"• 🇺🇸 USD: `{bsp['USD']:.4f}`\n"
+        msg += f"• 🇨🇳 CNY: `{bsp['CNY']:.4f}`\n"
+        msg += f"• 🇸🇬 SGD: `{bsp['SGD']:.4f}`\n"
+        msg += "----------------------------------------\n"
         msg += f"🕒 _Updated: {time.strftime('%Y-%m-%d %H:%M:%S')}_"
 
         requests.post(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage", 
